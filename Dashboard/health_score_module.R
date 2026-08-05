@@ -1,5 +1,5 @@
 # ============================================================================
-# ECONOMIC HEALTH SCORE MODULE - StarCruiser Dashboard v7.0
+# ECONOMIC HEALTH SCORE MODULE - StarCruiser Dashboard
 # ============================================================================
 # Composite Economic Health Index (0-100) synthesizing 11 weighted components
 # across output, labor, inflation, financial, housing, and consumer dimensions

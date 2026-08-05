@@ -1,5 +1,5 @@
 # ============================================================================
-# CONSUMER & SPENDING MODULE - StarCruiser Dashboard v7.0
+# CONSUMER & SPENDING MODULE - StarCruiser Dashboard
 # ============================================================================
 # Retail sales, savings rate, consumer sentiment, credit, durable goods
 # Data: fred_income_spending, fred_housing (UMCSENT)

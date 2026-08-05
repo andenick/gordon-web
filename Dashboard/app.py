@@ -16,15 +16,35 @@ import pandas as pd
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, State, dcc, html, dash_table, callback_context
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-# Prepared data-pipeline outputs (see data/MANIFEST.md). Override the base via
-# the PIPELINE_ROOT env var if your pipeline outputs live elsewhere.
 import os
-PIPELINE_ROOT = Path(os.environ.get("PIPELINE_ROOT", str(PROJECT_ROOT / "Technical" / "pipeline")))
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+# Where the prepared "chopped" CSVs and the series registry live.
+#
+# Two layouts are supported, in this order:
+#   1. PIPELINE_ROOT env var (or ./Technical/pipeline) - a full local pipeline run,
+#      which is NOT redistributed; see data/MANIFEST.md.
+#   2. ./Technical/data_layer - the small published subset that ships WITH this
+#      repository, so the dashboard runs out of the box on a fresh clone.
+_FULL_PIPELINE = Path(os.environ.get("PIPELINE_ROOT", str(PROJECT_ROOT / "Technical" / "pipeline")))
+_SHIPPED_LAYER = PROJECT_ROOT / "Technical" / "data_layer"
+
+if (_FULL_PIPELINE / "data" / "final-data" / "chopped").is_dir():
+    PIPELINE_ROOT = _FULL_PIPELINE
+else:
+    PIPELINE_ROOT = _SHIPPED_LAYER
+
 CHOPPED_DIR = PIPELINE_ROOT / "data" / "final-data" / "chopped"
 REGISTRY_PATH = PIPELINE_ROOT / "series_registry.json"
+# Per-analysis research JSON is produced by a local pipeline run and is not shipped;
+# when it is absent the methodology panel falls back to the series registry.
 RESEARCH_DIR = PIPELINE_ROOT / "research"
 
+# Only categories whose chopped CSV actually exists are offered. The five entries
+# below are the files published with this repository; a full local pipeline run
+# produces more, and any extra *_chopped.csv found at run time is added
+# automatically by discover_categories() so this table never has to be edited.
 CATEGORIES = {
     "Inflation": {
         "file": "inflation_chopped.csv",
@@ -33,60 +53,46 @@ CATEGORIES = {
         "research": ["A01"],
     },
     "Employment": {
-        "file": "employment_chopped.csv",
-        "default_cols": ["unemployment_rate", "lfpr", "emp_pop_ratio", "u6_rate"],
+        "file": "master_employment_chopped.csv",
+        "default_cols": ["UNRATE", "CIVPART", "EMRATIO"],
         "title": "Labor Market Indicators",
-        "research": ["A02"],
+        "research": ["A02", "A09"],
     },
-    "Treasury & Monetary": {
-        "file": "yield_curve_chopped.csv",
-        "default_cols": ["fed_funds", "gs10", "gs2", "spread_10y2y"],
-        "title": "Interest Rates & Yield Curve",
-        "research": ["A03"],
+    "Job Openings & Turnover": {
+        "file": "master_jolts_chopped.csv",
+        "default_cols": ["JTSJOL", "JTSQUR", "JTSHIR", "STAR_VU_RATIO"],
+        "title": "Job Openings, Hires, Quits and the V/U Ratio",
+        "research": ["A02", "A09"],
     },
-    "Recession Indicators": {
-        "file": "recession_chopped.csv",
-        "default_cols": [],
-        "title": "Recession Probability & Leading Indicators",
-        "research": ["A06"],
+    "Wages & Prices": {
+        "file": "master_wage_price_chopped.csv",
+        "default_cols": ["CES0500000003", "ECIALLCIV", "STAR_REAL_AHE_YOY"],
+        "title": "Wages, Compensation and Real Earnings",
+        "research": ["A01", "A02"],
     },
-    "Industry": {
-        "file": "industry_chopped.csv",
-        "default_cols": [],
-        "title": "Industry Employment Decomposition",
-        "research": ["A13"],
-    },
-    "Credit Conditions": {
-        "file": "credit_chopped.csv",
-        "default_cols": [],
-        "title": "Credit & Lending Conditions",
-        "research": ["A14"],
-    },
-    "Unemployment Intensity": {
-        "file": "unemployment_intensity_chopped.csv",
-        "default_cols": [],
-        "title": "Unemployment Duration & Composition",
-        "research": ["A09"],
-    },
-    "Shelter Pipeline": {
-        "file": "shelter_chopped.csv",
-        "default_cols": [],
-        "title": "Housing & Shelter Inflation",
-        "research": ["A34"],
-    },
-    "Energy Decomposition": {
-        "file": "energy_chopped.csv",
-        "default_cols": [],
-        "title": "Energy Price Components",
-        "research": ["A35"],
-    },
-    "Capital-Labor": {
-        "file": "capital_labor_chopped.csv",
-        "default_cols": [],
-        "title": "Capital-Labor Ratios by Facility Type",
-        "research": ["A56"],
+    "Heterodox Aggregates": {
+        "file": "heterodox_chopped.csv",
+        "default_cols": ["PRS85006173", "STAR_LABOR_SHARE_CORP_BEA", "STAR_PROFIT_SHARE_NFC"],
+        "title": "Labour Shares and Profit Shares (annual)",
+        "research": ["A16"],
     },
 }
+
+
+def discover_categories() -> dict:
+    """Keep only categories whose file exists; add any other *_chopped.csv found."""
+    available = {name: info for name, info in CATEGORIES.items() if (CHOPPED_DIR / info["file"]).is_file()}
+    known = {info["file"] for info in CATEGORIES.values()}
+    if CHOPPED_DIR.is_dir():
+        for extra in sorted(CHOPPED_DIR.glob("*_chopped.csv")):
+            if extra.name in known:
+                continue
+            label = extra.stem.replace("_chopped", "").replace("master_", "").replace("_", " ").title()
+            available[label] = {"file": extra.name, "default_cols": [], "title": label, "research": []}
+    return available
+
+
+CATEGORIES = discover_categories() or CATEGORIES
 
 
 def load_chopped_csv(filepath: Path) -> tuple[pd.DataFrame, dict]:
@@ -121,7 +127,14 @@ def load_registry() -> dict:
 
 
 def load_research(analysis_ids: list) -> dict:
+    """Methodology text for the given analyses.
+
+    Prefers the per-analysis research JSON from a full pipeline run. That file is not
+    shipped with this repository, so when it is missing we fall back to the analysis
+    entry in series_registry.json rather than rendering an empty panel.
+    """
     combined = {"methodology": [], "findings": []}
+    registry_analyses = registry.get("analyses", {}) if isinstance(registry, dict) else {}
     for aid in analysis_ids:
         path = RESEARCH_DIR / f"{aid}_research.json"
         if path.exists():
@@ -131,6 +144,20 @@ def load_research(analysis_ids: list) -> dict:
             for finding in data.get("key_findings", []):
                 if finding:
                     combined["findings"].append(finding)
+            continue
+        entry = registry_analyses.get(aid)
+        if entry:
+            steps = ", ".join(entry.get("processing", [])) or "not recorded"
+            combined["methodology"].append(
+                f"**{aid}** — domain: {entry.get('domain', 'unspecified')}; "
+                f"processing steps: {steps}. "
+                "Full methodology text is produced by a local pipeline run and is not "
+                "included in this code-plus-sample release."
+            )
+        else:
+            combined["methodology"].append(
+                f"**{aid}** — no entry for this analysis in series_registry.json."
+            )
     return combined
 
 
@@ -167,9 +194,10 @@ app.layout = html.Div(
                 html.H1("StarCruiser", style={"margin": "0", "color": "#00d4ff", "fontSize": "28px"}),
                 html.P(
                     f"Macroeconomic Employment & Inflation Intelligence — "
-                    f"{registry.get('total_series', 599)} series, "
+                    f"{registry.get('total_series', 0)} series, "
                     f"{len(registry.get('categories', {}))} categories, "
-                    f"56 analyses",
+                    f"{len(registry.get('analyses', {}))} analyses "
+                    f"(registered in series_registry.json)",
                     style={"margin": "5px 0 0 0", "color": "#888", "fontSize": "14px"},
                 ),
             ],

@@ -1,9 +1,8 @@
 {
   "version": "1.0.0",
   "project": "StarCruiser: Macroeconomic Employment & Inflation Intelligence",
-  "architecture": "AnuData v1.0 (AnuData format)",
   "generated": "2026-05-11T23:22:14.176870",
-  "generator": "S04_generate_series_registry.py",
+  "generator": "Technical/ series-registry build step",
   "total_series": 611,
   "categories": {
     "business": {
@@ -14283,6 +14282,6 @@
       "STAR_PRODUCTIVE_EMP",
       "STAR_UNPRODUCTIVE_EMP"
     ],
-    "note": "Phase 2 StarCruiser publish build — SITE_SPEC charts 12-15."
+    "note": "Added in the second publish build of the heterodox series set."
   }
 }

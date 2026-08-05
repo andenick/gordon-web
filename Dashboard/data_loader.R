@@ -1,5 +1,5 @@
 # ============================================================================
-# DATA LOADER - StarCruiser Dashboard v9.0
+# DATA LOADER - StarCruiser Dashboard
 # ============================================================================
 # Purpose: Load ALL 17 FRED economic data categories + derived data
 # Data Sources: the data pipeline (primary) or source FRED store (fallback)
@@ -23,7 +23,7 @@ DATA_SOURCE_RAW  <- file.path(DATA_ROOT, "raw-data/fred")
 #' @return data.table with CPI and PCE series
 load_inflation_data <- function() {
   fst_path <- file.path(DATA_PREPARED, "inflation.fst")
-  nicky_path <- file.path(DATA_PREPARED, "fred_inflation.csv")
+  prepared_path <- file.path(DATA_PREPARED, "fred_inflation.csv")
   source_path <- file.path(DATA_SOURCE_FRED, "[2025.10.07] fred_inflation_20250929.csv")
 
   message("Loading inflation data...")
@@ -31,9 +31,9 @@ load_inflation_data <- function() {
   if (file.exists(fst_path)) {
     message("  Using FST format (fast)")
     dt <- read_fst(fst_path, as.data.table = TRUE)
-  } else if (file.exists(nicky_path)) {
+  } else if (file.exists(prepared_path)) {
     message("  Using pipeline CSV")
-    dt <- fread(nicky_path)
+    dt <- fread(prepared_path)
   } else if (file.exists(source_path)) {
     message("  Fallback: source CSV")
     dt <- fread(source_path)
@@ -61,7 +61,7 @@ load_inflation_data <- function() {
 #' @return data.table with Treasury yields and other interest rates
 load_interest_rates <- function() {
   fst_path <- file.path(DATA_PREPARED, "interest_rates.fst")
-  nicky_path <- file.path(DATA_PREPARED, "fred_interest_rates.csv")
+  prepared_path <- file.path(DATA_PREPARED, "fred_interest_rates.csv")
   source_path <- file.path(DATA_SOURCE_FRED, "[2025.09.29] fred_interest_rates_20250929.csv")
 
   message("Loading interest rates data...")
@@ -69,9 +69,9 @@ load_interest_rates <- function() {
   if (file.exists(fst_path)) {
     message("  Using FST format (fast)")
     dt <- read_fst(fst_path, as.data.table = TRUE)
-  } else if (file.exists(nicky_path)) {
+  } else if (file.exists(prepared_path)) {
     message("  Using pipeline CSV")
-    dt <- fread(nicky_path)
+    dt <- fread(prepared_path)
   } else if (file.exists(source_path)) {
     message("  Fallback: source CSV")
     dt <- fread(source_path)
@@ -99,7 +99,7 @@ load_interest_rates <- function() {
 #' @return data.table with employment series (UNRATE, PAYEMS, sectors)
 load_employment_data <- function() {
   fst_path <- file.path(DATA_PREPARED, "employment.fst")
-  nicky_path <- file.path(DATA_PREPARED, "fred_employment.csv")
+  prepared_path <- file.path(DATA_PREPARED, "fred_employment.csv")
   source_path <- file.path(DATA_SOURCE_FRED, "[2025.09.29] fred_employment_20250929.csv")
 
   message("Loading employment data...")
@@ -107,9 +107,9 @@ load_employment_data <- function() {
   if (file.exists(fst_path)) {
     message("  Using FST format (fast)")
     dt <- read_fst(fst_path, as.data.table = TRUE)
-  } else if (file.exists(nicky_path)) {
+  } else if (file.exists(prepared_path)) {
     message("  Using pipeline CSV")
-    dt <- fread(nicky_path)
+    dt <- fread(prepared_path)
   } else if (file.exists(source_path)) {
     message("  Fallback: source CSV")
     dt <- fread(source_path)

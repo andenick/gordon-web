@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Gordon: StarCruiser Macroeconomic Employment & Inflation Intelligence"
+message: "If you use this software or data, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nicholas
+    email: nickawebbox@gmail.com
+    affiliation: "The New School for Social Research"
+repository-code: "https://github.com/andenick/gordon-web"
+abstract: >-
+  A macroeconomic employment and inflation intelligence toolkit. Import and
+  extraction code aggregates free public data (FRED, BLS, BEA, Census, FDIC, NBER,
+  OECD, World Bank, JST Macrohistory, Maddison, Bank of England, ILO) into a unified
+  series registry of 611 series across 32 categories, with 16 registered analyses
+  spanning inflation, employment and JOLTS dynamics, monetary and yield-curve
+  conditions, recession indicators, geographic clustering, industry decomposition,
+  credit conditions, and heterodox labour-share and profit-share aggregates. Two
+  dashboards ship with it: a Plotly Dash app and an R Shiny app. Source data is not
+  redistributed; a small derived data layer is published so the Dash app runs on a
+  fresh clone.
+keywords:
+  - macroeconomics
+  - employment
+  - inflation
+  - fred
+  - labor-share
+  - profit-rate
+  - shiny
+  - plotly-dash
+version: "9.0"
+license: MIT

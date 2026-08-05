@@ -52,8 +52,8 @@ def check_source_census_key():
                 if line.startswith("CENSUS_API_KEY="):
                     key_value = line.split("=", 1)[1].strip()
                     if key_value and key_value != "your_census_api_key":
-                        key_preview = key_value[:8] + "..." if len(key_value) > 8 else "[PRESENT]"
-                        print(f"[SUCCESS] Census API key found: {key_preview}")
+                        # Never echo key material, not even a prefix.
+                        print("[SUCCESS] Census API key found: [PRESENT]")
                         print()
                         return key_value, True
                     else:

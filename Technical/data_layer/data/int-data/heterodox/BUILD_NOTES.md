@@ -1,7 +1,7 @@
 # Heterodox Macro Series — Build Notes
 
 **Build date:** 2026-06-30
-**Output dir:** `Technical/AnuData/data/int-data/heterodox/`
+**Output dir:** `Technical/data_layer/data/int-data/heterodox/`
 **Files:** `heterodox_macro_annual.csv`, `BUILD_NOTES.md`, `registry_entries.json`
 **Honesty policy:** public-source data only; no synthetic data, no unlabeled proxies, no fabrication.
 Complete years only — the incomplete final year is dropped from every BEA-derived series.

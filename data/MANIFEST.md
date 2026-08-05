@@ -1,7 +1,13 @@
-# Data Manifest — StarCruiser
+# Data Manifest — Gordon / StarCruiser
 
-StarCruiser ships **code only**. The economic data (~160 GB at full scale) is not
-included; everything here comes from free, public sources you can re-download.
+StarCruiser ships **code plus one small derived data layer**. The only data in the
+repository is `Technical/data_layer/` (about 3 MB): five prepared `*_chopped.csv`
+files, `series_registry.json`, and per-series provenance notes. Those are products
+computed by this project, not redistributed source data, and they exist so
+`Dashboard/app.py` works on a fresh clone.
+
+No **source** data is included; the full corpus is large and everything here comes
+from free, public sources you can re-download.
 
 This file lists the inputs each part of the pipeline expects and where to get
 them. Point the `DATA_ROOT` environment variable at the directory where you keep
@@ -32,6 +38,32 @@ products under `OUTPUT_ROOT`.
 | **Maddison Project** | Long-run GDP/population | <https://www.rug.nl/ggdc/historicaldevelopment/maddison/> | (none) |
 | **Bank of England** Millennium dataset | Long-run UK macro/financial series | <https://www.bankofengland.co.uk/statistics/research-datasets> | (none) |
 | **ILO** | International labour statistics | <https://ilostat.ilo.org/data/> | (none) |
+
+## Snapshot filename convention (important)
+
+Many loaders hard-code the filename of a specific dated snapshot, in the form:
+
+```
+[YYYY.MM.DD] <source>_<series-group>_<YYYYMMDD>.csv
+    ^                                     ^
+    acquisition date                      as-of date of the data
+```
+
+for example `[2025.09.29] fred_employment_20250929.csv`. The bracketed prefix is
+the date the file was **downloaded**; the trailing `YYYYMMDD` is the vintage of the
+data itself. There are roughly 55 such hard-coded names across
+`Dashboard/data_loader.R`, `Technical/convert_csv_to_fst.R` and several
+`Technical/*.py` importers.
+
+Your own downloads will not have these exact names. You therefore have two options:
+
+1. **Rename to match** — save each download under `DATA_ROOT` using the name the
+   loader expects (grep the loader for the group you want), or
+2. **Edit the loader** — change the hard-coded name to whatever you saved.
+
+Every loader that reads such a file also has a fallback branch for a plainly named
+prepared CSV (for example `fred_inflation.csv` under the prepared-data directory),
+so option 2 is usually a one-line change.
 
 ## Expected layout under `DATA_ROOT`
 

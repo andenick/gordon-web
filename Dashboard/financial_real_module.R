@@ -1,5 +1,5 @@
 # ============================================================================
-# FINANCE vs REAL ECONOMY MODULE - StarCruiser Dashboard v8.0
+# FINANCE vs REAL ECONOMY MODULE - StarCruiser Dashboard
 # ============================================================================
 # Financialization metrics, credit-investment nexus, financial stress composite
 # Data: FRED money/banking, GDP, financial stress

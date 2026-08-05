@@ -1,5 +1,5 @@
 # ============================================================================
-# TRADE & FISCAL MODULE - StarCruiser Dashboard v7.0
+# TRADE & FISCAL MODULE - StarCruiser Dashboard
 # ============================================================================
 # Trade balance, exchange rates, federal debt, deficit
 # Data: fred_trade, fred_fiscal

@@ -1,5 +1,5 @@
 # ============================================================================
-# GDP & OUTPUT MODULE - StarCruiser Dashboard v7.0
+# GDP & OUTPUT MODULE - StarCruiser Dashboard
 # ============================================================================
 # Real GDP growth, industrial production, capacity utilization, GDP components
 # Data: fred_gdp_growth, fred_production

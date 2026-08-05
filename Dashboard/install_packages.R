@@ -10,22 +10,27 @@ cat("StarCruiser Dashboard - Package Setup\n")
 cat("========================================\n\n")
 
 # List of required packages
+# Every package global.R load()s unconditionally must be listed here, otherwise
+# following the README verbatim ends in a library() error on first launch.
 required_packages <- c(
   "shiny",           # >= 1.8.0  - Shiny framework
   "shinydashboard",  # >= 0.7.2  - Dashboard layout
   "data.table",      # >= 1.14.8 - Fast data manipulation (CRITICAL)
   "echarts4r",       # >= 0.4.5  - Interactive plotting
   "DT",              # >= 0.30   - Data tables
-  "lubridate"        # >= 1.9.0  - Date handling
+  "lubridate",       # >= 1.9.0  - Date handling
+  "lmtest",          # Granger causality tests
+  "fst",             # Fast binary storage
+  "memoise",         # Reactive caching
+  "leaflet",         # Interactive county maps
+  "sf",              # Spatial data handling
+  "jsonlite"         # JSON parsing
 )
 
-# Optional packages (for Phase 2+)
+# Genuinely optional extras (not loaded by global.R)
 optional_packages <- c(
-  "leaflet",         # Geographic maps
   "plotly",          # Alternative plotting
-  "memoise",         # Advanced caching
   "profvis",         # Performance profiling
-  "fst",             # Fast binary storage (Phase 3)
   "shinybusy"        # Loading indicators
 )
 
@@ -54,9 +59,9 @@ cat("-------------------------------------\n")
 install_if_missing(required_packages, optional = FALSE)
 
 # Ask about optional packages
-cat("Step 2: Optional packages\n")
+cat("Step 2: Optional extras\n")
 cat("-------------------------\n")
-cat("Install optional packages for Phase 2+ features? (y/n): ")
+cat("Install optional extras (alternative plotting, profiling)? (y/n): ")
 response <- tolower(trimws(readline()))
 
 if (response == "y" || response == "yes") {

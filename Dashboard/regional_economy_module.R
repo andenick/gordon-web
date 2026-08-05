@@ -1,5 +1,5 @@
 # ============================================================================
-# REGIONAL ECONOMY MODULE - StarCruiser Dashboard v8.0
+# REGIONAL ECONOMY MODULE - StarCruiser Dashboard
 # ============================================================================
 # State GDP comparison, GDP by industry, personal income by state
 # Data: BEA Regional Accounts (50 states + DC + 8 regions)

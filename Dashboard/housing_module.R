@@ -1,5 +1,5 @@
 # ============================================================================
-# HOUSING MARKET MODULE - StarCruiser Dashboard v7.0
+# HOUSING MARKET MODULE - StarCruiser Dashboard
 # ============================================================================
 # Housing starts, building permits, Case-Shiller, new home sales, inventory
 # Data: fred_housing

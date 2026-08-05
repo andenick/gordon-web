@@ -1,13 +1,13 @@
-# ============ StarCruiser — code-only .gitignore (root-anchored) ============
+# ============ Gordon / StarCruiser — .gitignore (root-anchored) ============
 
-# --- Data trees (Inputs is ~156G; ship code only) ---
+# --- Bulk data trees: not redistributed, rebuild from data/MANIFEST.md ---
+# (Technical/data_layer/ is the small published subset and IS tracked - see README.)
 /Inputs/
 /Outputs/
-/Technical/AnuData/
 /Technical/pipeline/
 /Dashboard/data/
-/Tal_Output_v1.0/Data/
-/Tal_Output_v1.0/Dashboard/data/
+/PortableDashboard/Data/
+/PortableDashboard/Dashboard/data/
 **/www/data/
 _archive/
 

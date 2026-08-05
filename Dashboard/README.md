@@ -1,8 +1,6 @@
 # StarCruiser Economic Dashboard
 
-**Version**: 4.0 (Phase 4 Treasury & Inflation Analysis)
-**Created**: November 28, 2025
-**Last Updated**: December 5, 2025
+**Version**: 9.0 — the single version for this repository; see the project README.
 **Framework**: Shiny Dashboard (shinydashboard)
 
 ---
@@ -188,8 +186,6 @@ Dashboard/
 - All 2025 survey data downgraded to Tier 3
 
 **Recommendation**: Use Tier 1-2 data for critical analyses, cross-validate 2025 data.
-
-**Reference**: `$OUTPUT_ROOT/DOCUMENTATION/TRUMP_DATA_POLICY_IMPACT_REPORT.md`
 
 ---
 

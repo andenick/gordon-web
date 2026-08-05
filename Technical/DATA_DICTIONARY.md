@@ -1,6 +1,6 @@
 # StarCruiser Employment Data Dictionary
 
-**Version**: 1.0
+**Version**: 9.0 (repository version)
 **Last Updated**: November 22, 2025
 **Purpose**: Comprehensive reference guide for all employment series and variables
 
@@ -782,6 +782,6 @@ and U.S. Census Bureau, accessed via public economic data sources
 ---
 
 **Last Updated**: November 22, 2025
-**Version**: 1.0
+**Version**: 9.0 (repository version)
 **Maintainer**: StarCruiser Project
 **Location**: Technical/DATA_DICTIONARY.md

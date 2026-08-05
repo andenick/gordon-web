@@ -1,5 +1,5 @@
 # ============================================================================
-# FINANCIAL CONDITIONS MODULE - StarCruiser Dashboard v7.0
+# FINANCIAL CONDITIONS MODULE - StarCruiser Dashboard
 # ============================================================================
 # VIX, corporate bond spreads, financial conditions indices, M2, Fed balance sheet
 # Data: fred_financial_stress, fred_money_banking

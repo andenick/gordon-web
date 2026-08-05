@@ -118,7 +118,7 @@ nonfarm). The mapping below sums **exactly** to PAYEMS in every year (verified, 
 
 - **Employment counts:** BLS Current Employment Statistics (CES), seasonally-unadjusted-equivalent
   monthly series retrieved via FRED, on disk at
-  `Technical/AnuData/data/raw-data/fred/fred_employment.csv` (USMINE, USCONS, MANEMP, USTPU,
+  `$DATA_ROOT/raw-data/fred/fred_employment.csv` (USMINE, USCONS, MANEMP, USTPU,
   USTRADE, USWTRADE, USFIRE, USPBS, USEHS, USLAH, USSERV, USINFO, PAYEMS) and
   `fred_industry_detail.csv` (CES9091000001 Federal, CES9092000001 State, CES9093000001 Local
   government). All series cover 1939-01 → 2026-05 with full monthly data.

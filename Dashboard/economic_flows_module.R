@@ -1,5 +1,5 @@
 # ============================================================================
-# ECONOMIC FLOWS MODULE - StarCruiser Dashboard v8.0
+# ECONOMIC FLOWS MODULE - StarCruiser Dashboard
 # ============================================================================
 # Sankey diagrams for GDP component flows, sectoral treemaps
 # Data: BEA NIPA tables

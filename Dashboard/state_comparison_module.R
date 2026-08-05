@@ -1,5 +1,5 @@
 # ============================================================================
-# STATE COMPARISON MODULE - StarCruiser Dashboard v8.0
+# STATE COMPARISON MODULE - StarCruiser Dashboard
 # ============================================================================
 # Multi-dimensional state comparison with parallel coordinates
 # Data: BEA Regional, FDIC Banks, Census data

@@ -1,5 +1,5 @@
 # ============================================================================
-# BANKING SECTOR MODULE - StarCruiser Dashboard v8.0
+# BANKING SECTOR MODULE - StarCruiser Dashboard
 # ============================================================================
 # Bank structure treemap, health indicators, geographic distribution
 # Data: FDIC BankFind (4,364 banks)

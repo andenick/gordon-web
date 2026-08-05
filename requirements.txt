@@ -1,14 +1,15 @@
 # StarCruiser — Python dependencies (data pipeline + Plotly Dash dashboard)
 # Install with:  pip install -r requirements.txt
-pandas
-numpy
-scipy
-scikit-learn
-requests
-matplotlib
-plotly
-dash
-fredapi
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+requests>=2.31
+matplotlib>=3.7
+plotly>=5.17
+dash>=2.16
+# used by Technical/import_missing_fred_and_jolts.py (optional at import time)
+fredapi>=0.5
 
 # --- R dependencies (Shiny dashboard) ---
 # The R Shiny dashboard under Dashboard/ requires (install in R):

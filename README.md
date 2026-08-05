@@ -1,4 +1,9 @@
-# StarCruiser
+# Gordon — the StarCruiser macroeconomic toolkit
+
+**Naming.** The project is **Gordon** (hence the repository name `gordon-web`);
+**StarCruiser** is the name of the dashboards and the dataset it publishes. Both
+names refer to the same thing, and you will see StarCruiser throughout the code
+and the dashboard UI.
 
 **StarCruiser** is a macroeconomic employment & inflation intelligence toolkit.
 It aggregates employment-, inflation-, and financial-market data from a wide set
@@ -9,8 +14,11 @@ JST, Maddison, Bank of England, ILO) into a unified analytical dataset spanning
 - a **Plotly Dash** app (Python) — `Dashboard/app.py`
 - an **R Shiny** app — `Dashboard/app.R` (+ modules)
 
-The repository contains **code only**. The underlying data is large and public —
-re-download it from the sources listed in [`data/MANIFEST.md`](data/MANIFEST.md).
+The repository contains **code plus a small published data layer**
+(`Technical/data_layer/`, about 3 MB: five prepared "chopped" CSVs, the series
+registry, and per-series provenance docs) so the Dash app runs on a fresh clone.
+The full corpus is large and public — re-download it from the sources listed in
+[`data/MANIFEST.md`](data/MANIFEST.md).
 
 ## What's inside
 
@@ -21,7 +29,8 @@ re-download it from the sources listed in [`data/MANIFEST.md`](data/MANIFEST.md)
 | `Technical/DATA_DICTIONARY.md` | Series definitions, metadata, and provenance. |
 | `Dashboard/app.py` | Plotly Dash dashboard. |
 | `Dashboard/*.R` | R Shiny dashboard + modules. |
-| `Tal_Output_v1.0/` | A trimmed, standalone snapshot of the R dashboard. |
+| `Technical/data_layer/` | **The published data layer** — five prepared `*_chopped.csv` files, `series_registry.json` (611 series, 32 categories, 16 analyses), and per-series provenance notes under `docs/series/`. This is what `Dashboard/app.py` reads when no full pipeline output is present. |
+| `PortableDashboard/` | A trimmed, standalone snapshot of the R dashboard, frozen at v5.0. Its `Data/` tree is not shipped — see its own README. |
 
 ## Setup
 
@@ -62,7 +71,7 @@ All keys are **free**. Sign up and set the corresponding environment variable:
 |---------|----------------|---------|
 | FRED   | <https://fred.stlouisfed.org/docs/api/api_key.html> | `FRED_API_KEY` |
 | Census | <https://api.census.gov/data/key_signup.html>       | `CENSUS_API_KEY` |
-| BEA    | <https://apps.bea.gov/API/signup/>                  | `BEA_API_KEY` |
+| BEA    | <https://apps.bea.gov/API/signup/>                  | `BEA_API_KEY` (reserved — the shipped BEA importer reads CSV exports, not the API) |
 
 BLS bulk files, FDIC, NBER, OECD, World Bank, JST, Maddison, and BoE downloads
 do not require a key. See `.env.example` for the full list.
@@ -100,10 +109,28 @@ python Technical/build_master_catalog.py
 
 ## Data
 
-StarCruiser does not redistribute any source data. Everything is publicly
-available — see [`data/MANIFEST.md`](data/MANIFEST.md) for the source list,
-free-access links, and the expected directory layout under `DATA_ROOT`.
+StarCruiser redistributes **no source data**. The only data in this repository is
+the derived layer under `Technical/data_layer/` — aggregates and constructed series
+computed by this project from public sources, published so the dashboard is usable
+immediately. Everything upstream of it is publicly available: see
+[`data/MANIFEST.md`](data/MANIFEST.md) for the source list, free-access links, and
+the expected directory layout under `DATA_ROOT`.
+
+## Version
+
+This repository is **v9.0**. There are no git tags or releases; the version above
+is the single authority for every shipped surface.
 
 ## License
 
-No license is included; all rights reserved by default.
+This project is dual-licensed:
+
+- **Code** — MIT License.
+- **Data & documentation** produced by this project (including
+  `Technical/data_layer/`) — Creative Commons Attribution 4.0 International
+  (CC BY 4.0).
+
+See [`LICENSE`](LICENSE) for the full text of both and [`LICENSES.md`](LICENSES.md)
+for a plain-language summary. Upstream public data (FRED, BLS, BEA, Census, FDIC,
+NBER, OECD, World Bank, JST, Maddison, Bank of England, ILO) retains its own terms.
+If you use this work, see [`CITATION.cff`](CITATION.cff).

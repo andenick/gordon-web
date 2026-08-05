@@ -1,5 +1,5 @@
 # ============================================================================
-# PRODUCTIVE ECONOMY MODULE - StarCruiser Dashboard v8.0
+# PRODUCTIVE ECONOMY MODULE - StarCruiser Dashboard
 # ============================================================================
 # Output gap, capacity utilization deep dive, investment composition,
 # sectoral transformation (long-run structural change)

@@ -370,7 +370,7 @@ ui <- dashboardPage(
                 <li><strong>Employment</strong>: 34,335 records | Quality Tier 2 (pre-2025) / Tier 3 (2025+)</li>
               </ul>
 
-              <strong>Citation</strong>: StarCruiser Economic Dashboard (v2.0), powered by FRED,
+              <strong>Citation</strong>: StarCruiser Economic Dashboard (portable snapshot of v5.0), powered by FRED,
               Federal Reserve Bank of St. Louis, November 2025.<br><br>
 
               <strong>Data Provider</strong>: Federal Reserve Bank of St. Louis<br>
@@ -434,7 +434,7 @@ ui <- dashboardPage(
       style = "text-align: center; padding: 15px; margin-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;",
       HTML("
         <strong>Data Source</strong>: FRED (Federal Reserve Bank of St. Louis) |
-        <strong>Dashboard</strong>: StarCruiser v2.0 |
+        <strong>Dashboard</strong>: StarCruiser portable snapshot (v5.0) |
         <strong>Last Updated</strong>: November 28, 2025<br>
         <span style='font-size: 11px;'>
           For data quality information and known limitations, see the Data Quality tab.
