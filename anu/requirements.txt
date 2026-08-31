@@ -1,0 +1,4 @@
+pandas>=2.0
+requests>=2.28
+# optional: only needed to parse the AIOE/AIIE Excel appendix in L03
+openpyxl>=3.1
