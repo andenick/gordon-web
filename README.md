@@ -134,3 +134,7 @@ See [`LICENSE`](LICENSE) for the full text of both and [`LICENSES.md`](LICENSES.
 for a plain-language summary. Upstream public data (FRED, BLS, BEA, Census, FDIC,
 NBER, OECD, World Bank, JST, Maddison, Bank of England, ILO) retains its own terms.
 If you use this work, see [`CITATION.cff`](CITATION.cff).
+
+## Anu replication package
+
+The [`anu/`](anu/) directory contains a complete data-replication package: `series_registry.json` (the canonical data contract), fetch/process/validate scripts, and Data Provenance Records. See [`anu/README.md`](anu/README.md) to reproduce the data.
