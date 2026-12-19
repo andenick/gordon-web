@@ -63,6 +63,12 @@ export OUTPUT_ROOT=/path/to/your/outputs
 
 If unset, they default to `./data` and `./outputs` (repo-relative).
 
+Check the setup (names every missing item):
+
+```bash
+python scripts/check_setup.py
+```
+
 ### 3. API keys — bring your own
 
 All keys are **free**. Sign up and set the corresponding environment variable:

@@ -1,0 +1,108 @@
+# Recorded exemptions (Portable Paths Standard). Every match is a public name in this repository: the
+# project's own dashboard brand, the published-author historical data tables it builds on, and the
+# owner's name and personal-site link (author-identity policy). A folder glob is used only where every
+# flagged line in that folder has the same public reason.
+
+[[allow]]
+path = "Dashboard/*"
+pattern = '(?:[S]TARCRUISER|[S]tarCruiser|[s]tarcruiser)'
+class = "private-name"
+reason = "Whole folder: every flagged line names the project's own public dashboard brand (titles, comments, README)."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "PortableDashboard/*"
+pattern = '(?:[S]TARCRUISER|[S]tarCruiser)'
+class = "private-name"
+reason = "Whole folder: every flagged line names the project's own public dashboard brand (titles, comments, README)."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/*.py"
+pattern = '(?:[S]TARCRUISER|[S]tarCruiser|[s]tarcruiser)'
+class = "private-name"
+reason = "Whole folder level: every flagged line in these scripts names the project's own public dashboard brand in docstrings, titles and messages."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/*.R"
+pattern = '(?:[S]tarCruiser)'
+class = "private-name"
+reason = "Public dashboard brand named in a script comment and message."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/DATA_DICTIONARY.md"
+class = "private-name"
+reason = "Public dashboard brand and published-author historical data tables named in the data dictionary."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/data_layer/*"
+pattern = '(?:[S]haikh|[S]tarCruiser)'
+class = "private-name"
+reason = "Whole folder: published derived data layer (generated registry, series notes, chopped data, heterodox tables; data files not edited) naming the public dashboard brand and published-author historical data tables."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/*"
+pattern = '(?:[S]haikh|[S]tarCruiser)'
+class = "private-name"
+reason = "Whole folder: series registry, scripts and notes naming the public dashboard brand and published-author historical data tables (generated registry is a data file, not edited)."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "data/MANIFEST.md"
+class = "private-name"
+reason = "Public dashboard brand named in the data manifest."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+reason = "Public dashboard brand named throughout the README."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "requirements.txt"
+class = "private-name"
+reason = "Public dashboard brand in the file heading."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = ".env.example"
+class = "private-name"
+reason = "Public dashboard brand in the heading comment."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = ".gitignore"
+class = "private-name"
+reason = "Public dashboard brand in a comment."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+reason = "Owner's name in the copyright line (author-identity policy) and the public dashboard brand."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+reason = "Owner's name and personal-site link (author-identity policy) and the public dashboard brand in the title."
+owner = "repository-maintainer"
+review_by = 2027-06-30
