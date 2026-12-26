@@ -75,46 +75,32 @@ def hp_filter(series, lamb=129600):
     - Quarterly data: 1600
     - Annual data: 6.25
     """
-    T = len(series)
+    from scipy.linalg import solveh_banded
 
-    # Build the HP filter matrix
-    a = np.zeros((T, T))
+    values = np.asarray(series, dtype=float)
+    if values.ndim != 1 or not np.isfinite(values).all():
+        raise ValueError("Expected a finite one-dimensional series")
+    if not np.isfinite(lamb) or lamb < 0:
+        raise ValueError("Expected a finite nonnegative smoothing parameter")
+    n = values.size
+    if n < 3 or lamb == 0:
+        return values.copy(), np.zeros_like(values)
 
-    # First observation
-    a[0, 0] = 1 + lamb
-    a[0, 1] = -2 * lamb
-    a[0, 2] = lamb
+    # Each row of D contributes the outer product of [1, -2, 1].
+    # Store only the three lower diagonals of I + lambda D.T @ D.
+    bands = np.zeros((3, n))
+    bands[0] = 1
+    for offset, weight in enumerate((1, 4, 1)):
+        bands[0, offset:offset+n-2] += weight * lamb
+    bands[1, :n-2] -= 2 * lamb
+    bands[1, 1:n-1] -= 2 * lamb
+    bands[2, :n-2] = lamb
+    trend = solveh_banded(bands, values, lower=True)
+    return trend, values - trend
 
-    # Second observation
-    a[1, 0] = -2 * lamb
-    a[1, 1] = 1 + 5 * lamb
-    a[1, 2] = -4 * lamb
-    a[1, 3] = lamb
 
-    # Interior observations
-    for i in range(2, T - 2):
-        a[i, i - 2] = lamb
-        a[i, i - 1] = -4 * lamb
-        a[i, i] = 1 + 6 * lamb
-        a[i, i + 1] = -4 * lamb
-        a[i, i + 2] = lamb
-
-    # Second to last observation
-    a[T - 2, T - 4] = lamb
-    a[T - 2, T - 3] = -4 * lamb
-    a[T - 2, T - 2] = 1 + 5 * lamb
-    a[T - 2, T - 1] = -2 * lamb
-
-    # Last observation
-    a[T - 1, T - 3] = lamb
-    a[T - 1, T - 2] = -2 * lamb
-    a[T - 1, T - 1] = 1 + lamb
-
-    # Solve for trend
-    trend = np.linalg.solve(a, series)
-    cycle = series - trend
-
-    return trend, cycle
+def _stat(value, spec=".2f", unit=""):
+    return "unavailable" if pd.isna(value) else format(value, spec) + unit
 
 
 def build_beveridge_data(jolts_df, emp_df):
@@ -123,22 +109,22 @@ def build_beveridge_data(jolts_df, emp_df):
     print("Building Beveridge Curve Data")
     print("=" * 60)
 
-    # Extract job openings rate
-    job_openings = jolts_df[jolts_df["series_id"] == "JTSJOR"][["date", "value"]].copy()
-    job_openings.columns = ["date", "vacancy_rate"]
-    job_openings = job_openings.dropna()
+    def series(frame, code, name):
+        rows = frame.loc[frame["series_id"] == code, ["date", "value"]].dropna(subset=["date"])
+        return rows.rename(columns={"value": name})
 
-    # Extract unemployment rate
-    unemployment = emp_df[emp_df["series_id"] == "UNRATE"][["date", "value"]].copy()
-    unemployment.columns = ["date", "unemployment_rate"]
-    unemployment = unemployment.dropna()
-
-    # Merge on date
-    beveridge = pd.merge(job_openings, unemployment, on="date", how="inner")
-    beveridge = beveridge.sort_values("date").reset_index(drop=True)
-
-    # Calculate labor market tightness (V/U ratio)
-    beveridge["vu_ratio"] = beveridge["vacancy_rate"] / beveridge["unemployment_rate"]
+    # Vacancy and unemployment rates use different denominators. Retain the
+    # two rates for the curve, but calculate tightness from levels in thousands.
+    jobs = series(jolts_df, "JTSJOR", "vacancy_rate").merge(
+        series(jolts_df, "JTSJOL", "openings_thousands"), on="date", how="outer", validate="1:1")
+    people = series(emp_df, "UNRATE", "unemployment_rate").merge(
+        series(emp_df, "UNEMPLOY", "unemployed_thousands"), on="date", how="outer", validate="1:1")
+    beveridge = jobs.merge(people, on="date", validate="1:1").sort_values("date").reset_index(drop=True)
+    if beveridge.empty:
+        raise ValueError("No common months for JOLTS and employment")
+    v = beveridge["openings_thousands"]
+    u = beveridge["unemployed_thousands"]
+    beveridge["vu_ratio"] = v.where(v.ge(0) & np.isfinite(v)) / u.where(u.gt(0) & np.isfinite(u))
 
     # Add year and quarter for coloring
     beveridge["year"] = beveridge["date"].dt.year
@@ -164,10 +150,10 @@ def build_beveridge_data(jolts_df, emp_df):
     print(
         f"     Date range: {beveridge['date'].min().strftime('%Y-%m')} to {beveridge['date'].max().strftime('%Y-%m')}"
     )
-    print(f"     Current V/U ratio: {beveridge['vu_ratio'].iloc[-1]:.2f}")
-    print(f"     Current vacancy rate: {beveridge['vacancy_rate'].iloc[-1]:.1f}%")
+    print(f"     Current V/U ratio: {_stat(beveridge['vu_ratio'].iloc[-1])}")
+    print(f"     Current vacancy rate: {_stat(beveridge['vacancy_rate'].iloc[-1], '.1f', '%')}")
     print(
-        f"     Current unemployment rate: {beveridge['unemployment_rate'].iloc[-1]:.1f}%"
+        f"     Current unemployment rate: {_stat(beveridge['unemployment_rate'].iloc[-1], '.1f', '%')}"
     )
 
     return beveridge
@@ -349,20 +335,21 @@ def generate_labor_dynamics_report(beveridge, flows, decomposed, correlations):
 
     latest = beveridge.iloc[-1]
     report.append(f"**Latest Data**: {latest['date'].strftime('%Y-%m')}\n")
-    report.append(f"- Vacancy Rate: {latest['vacancy_rate']:.1f}%")
-    report.append(f"- Unemployment Rate: {latest['unemployment_rate']:.1f}%")
-    report.append(f"- V/U Ratio: {latest['vu_ratio']:.2f}")
+    report.append(f"- Vacancy Rate: {_stat(latest['vacancy_rate'], '.1f', '%')}")
+    report.append(f"- Unemployment Rate: {_stat(latest['unemployment_rate'], '.1f', '%')}")
+    report.append(f"- V/U Ratio: {_stat(latest['vu_ratio'])}")
 
     # Historical context
     avg_vu = beveridge["vu_ratio"].mean()
     report.append(f"\n**Historical Context**:")
-    report.append(f"- Average V/U Ratio (2001-present): {avg_vu:.2f}")
-    report.append(
-        f"- Current vs Average: {((latest['vu_ratio'] / avg_vu) - 1) * 100:+.1f}%"
-    )
+    report.append(f"- Average V/U Ratio (observed months): {_stat(avg_vu)}")
+    change = (latest["vu_ratio"] / avg_vu - 1) * 100 if avg_vu > 0 else np.nan
+    report.append(f"- Current vs Average: {_stat(change, '+.1f', '%')}")
 
     # Labor market conditions
-    if latest["vu_ratio"] > 1.0:
+    if pd.isna(latest["vu_ratio"]):
+        report.append("\n**Labor Market Condition**: unavailable without matching counts")
+    elif latest["vu_ratio"] > 1.0:
         report.append(
             f"\n**Labor Market Condition**: TIGHT (more openings than unemployed)"
         )
